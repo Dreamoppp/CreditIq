@@ -1,0 +1,132 @@
+{
+  "row_count": 6000,
+  "column_count": 14,
+  "default_count": 447,
+  "non_default_count": 5553,
+  "default_rate": 0.0745,
+  "missing_values": {
+    "employment_duration_years": 131,
+    "credit_utilization": 78
+  },
+  "numeric_summary": {
+    "annual_income": {
+      "count": 6000.0,
+      "mean": 73991.811,
+      "std": 41318.707,
+      "min": 18000.0,
+      "25%": 45516.385,
+      "50%": 65144.605,
+      "75%": 90511.75,
+      "max": 350000.0
+    },
+    "employment_duration_years": {
+      "count": 5869.0,
+      "mean": 6.263,
+      "std": 4.073,
+      "min": 0.1,
+      "25%": 3.3,
+      "50%": 5.4,
+      "75%": 8.3,
+      "max": 38.0
+    },
+    "loan_amount": {
+      "count": 6000.0,
+      "mean": 25707.165,
+      "std": 18787.247,
+      "min": 2000.0,
+      "25%": 12282.935,
+      "50%": 20873.21,
+      "75%": 33573.47,
+      "max": 120000.0
+    },
+    "loan_tenure_months": {
+      "count": 6000.0,
+      "mean": 41.008,
+      "std": 15.984,
+      "min": 12.0,
+      "25%": 36.0,
+      "50%": 36.0,
+      "75%": 48.0,
+      "max": 72.0
+    },
+    "interest_rate": {
+      "count": 6000.0,
+      "mean": 12.185,
+      "std": 3.395,
+      "min": 4.25,
+      "25%": 9.688,
+      "50%": 11.84,
+      "75%": 14.19,
+      "max": 26.4
+    },
+    "existing_debt": {
+      "count": 6000.0,
+      "mean": 21486.577,
+      "std": 17676.22,
+      "min": 208.07,
+      "25%": 9475.305,
+      "50%": 16805.94,
+      "75%": 28425.948,
+      "max": 210748.92
+    },
+    "debt_to_income_ratio": {
+      "count": 6000.0,
+      "mean": 0.441,
+      "std": 0.189,
+      "min": 0.033,
+      "25%": 0.3,
+      "50%": 0.421,
+      "75%": 0.562,
+      "max": 1.297
+    },
+    "credit_utilization": {
+      "count": 5922.0,
+      "mean": 0.416,
+      "std": 0.198,
+      "min": 0.01,
+      "25%": 0.264,
+      "50%": 0.404,
+      "75%": 0.558,
+      "max": 0.943
+    },
+    "credit_history_years": {
+      "count": 6000.0,
+      "mean": 9.986,
+      "std": 5.563,
+      "min": 0.5,
+      "25%": 5.8,
+      "50%": 9.1,
+      "75%": 13.0,
+      "max": 42.0
+    },
+    "missed_payments_count": {
+      "count": 6000.0,
+      "mean": 0.812,
+      "std": 0.918,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 5.0
+    },
+    "previous_defaults_count": {
+      "count": 6000.0,
+      "mean": 0.147,
+      "std": 0.377,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 2.0
+    }
+  },
+  "purpose_default_rates": {
+    "small_business": 0.118,
+    "personal": 0.0841,
+    "medical": 0.0814,
+    "debt_consolidation": 0.0699,
+    "auto": 0.0666,
+    "education": 0.0634,
+    "home_improvement": 0.0581
+  }
+}

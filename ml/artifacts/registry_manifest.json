@@ -1,0 +1,2731 @@
+{
+  "generated_at": "2026-12-10T21:46:39.326407+00:00",
+  "dataset": {
+    "name": "CreditIQ Benchmark Credit Risk Dataset",
+    "version": "1.0.0",
+    "license": "CC0-1.0 (Educational Synthetic Credit Benchmark)",
+    "provenance": "Deterministically generated synthetic consumer credit dataset (seed=42, n=6000) modeled on real-world underwriting mechanics (income, DTI, credit utilization, payment history, loan terms). Contains zero real individuals, zero PII, and zero protected demographic attributes.",
+    "row_count": 6000,
+    "default_rate": 0.0745,
+    "duplicate_rows": 0,
+    "missing_counts": {
+      "annual_income": 0,
+      "employment_duration_years": 131,
+      "loan_amount": 0,
+      "loan_tenure_months": 0,
+      "interest_rate": 0,
+      "existing_debt": 0,
+      "debt_to_income_ratio": 0,
+      "credit_utilization": 78,
+      "credit_history_years": 0,
+      "missed_payments_count": 0,
+      "previous_defaults_count": 0,
+      "loan_purpose": 0,
+      "home_ownership": 0,
+      "default_label": 0
+    },
+    "checksum_sha256": "96b8460b60879cf899d2f307a1f8d648ca57a5289197918bfca150208dfd48b3",
+    "feature_schema": {
+      "schema_version": "1.0.0",
+      "numeric_features": [
+        "annual_income",
+        "employment_duration_years",
+        "loan_amount",
+        "loan_tenure_months",
+        "interest_rate",
+        "existing_debt",
+        "debt_to_income_ratio",
+        "credit_utilization",
+        "credit_history_years",
+        "missed_payments_count",
+        "previous_defaults_count"
+      ],
+      "categorical_features": [
+        "loan_purpose",
+        "home_ownership"
+      ],
+      "engineered_features": [
+        "loan_to_income_ratio",
+        "monthly_installment_estimate",
+        "payment_to_monthly_income"
+      ],
+      "categorical_domains": {
+        "loan_purpose": [
+          "debt_consolidation",
+          "home_improvement",
+          "small_business",
+          "education",
+          "auto",
+          "medical",
+          "personal"
+        ],
+        "home_ownership": [
+          "rent",
+          "mortgage",
+          "own",
+          "other"
+        ]
+      },
+      "target_column": "default_label",
+      "excluded_sensitive_attributes": [
+        "full_name",
+        "email",
+        "age",
+        "gender",
+        "race",
+        "postal_code"
+      ]
+    }
+  },
+  "split_sizes": {
+    "train": 4199,
+    "validation": 901,
+    "test_isolated": 900
+  },
+  "eda_summary": {
+    "default_rate": 0.0745,
+    "row_count": 6000,
+    "missing_values": {
+      "employment_duration_years": 131,
+      "credit_utilization": 78
+    }
+  },
+  "champion_selection_criterion": "0.50*ROC-AUC + 0.30*PR-AUC + 0.20*(1 - Brier Score) on validation split",
+  "champion_model_name": "creditiq_logistic_regression",
+  "models": [
+    {
+      "key": "logistic_regression",
+      "model_name": "creditiq_logistic_regression",
+      "display_name": "Logistic Regression",
+      "version": "1.0.0",
+      "algorithm": "LogisticRegression (L2)",
+      "status": "champion",
+      "is_active": true,
+      "artifact_rel_path": "models/creditiq_logistic_regression_v1.0.0.joblib",
+      "artifact_checksum_sha256": "17467f40011bd52991441092d3a1c25fb5db080788c1d3929a4e03fdb8ceca57",
+      "hyperparameters": {
+        "clf__C": 0.5,
+        "clf__class_weight": null
+      },
+      "validation_composite_score": 0.67989,
+      "validation_metrics": {
+        "accuracy": 0.9312,
+        "precision": 0.6316,
+        "recall": 0.1791,
+        "f1_score": 0.2791,
+        "roc_auc": 0.7807,
+        "pr_auc": 0.3374,
+        "brier_score": 0.0584,
+        "confusion_matrix": {
+          "tn": 827,
+          "fp": 7,
+          "fn": 55,
+          "tp": 12,
+          "threshold": 0.5
+        },
+        "roc_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 0.0012,
+              "y": 0.0149
+            },
+            {
+              "x": 0.0048,
+              "y": 0.0896
+            },
+            {
+              "x": 0.0072,
+              "y": 0.1791
+            },
+            {
+              "x": 0.0168,
+              "y": 0.209
+            },
+            {
+              "x": 0.0192,
+              "y": 0.2537
+            },
+            {
+              "x": 0.024,
+              "y": 0.2836
+            },
+            {
+              "x": 0.03,
+              "y": 0.2985
+            },
+            {
+              "x": 0.0312,
+              "y": 0.3284
+            },
+            {
+              "x": 0.036,
+              "y": 0.3433
+            },
+            {
+              "x": 0.0372,
+              "y": 0.3731
+            },
+            {
+              "x": 0.0384,
+              "y": 0.403
+            },
+            {
+              "x": 0.0528,
+              "y": 0.4179
+            },
+            {
+              "x": 0.0791,
+              "y": 0.4478
+            },
+            {
+              "x": 0.1235,
+              "y": 0.4776
+            },
+            {
+              "x": 0.1367,
+              "y": 0.4925
+            },
+            {
+              "x": 0.1415,
+              "y": 0.5224
+            },
+            {
+              "x": 0.1475,
+              "y": 0.5373
+            },
+            {
+              "x": 0.1499,
+              "y": 0.5672
+            },
+            {
+              "x": 0.1835,
+              "y": 0.5821
+            },
+            {
+              "x": 0.1906,
+              "y": 0.597
+            },
+            {
+              "x": 0.1942,
+              "y": 0.6269
+            },
+            {
+              "x": 0.2074,
+              "y": 0.6418
+            },
+            {
+              "x": 0.2242,
+              "y": 0.6716
+            },
+            {
+              "x": 0.2674,
+              "y": 0.6866
+            },
+            {
+              "x": 0.2794,
+              "y": 0.7015
+            },
+            {
+              "x": 0.2806,
+              "y": 0.7313
+            },
+            {
+              "x": 0.3177,
+              "y": 0.7463
+            },
+            {
+              "x": 0.3273,
+              "y": 0.7761
+            },
+            {
+              "x": 0.3585,
+              "y": 0.791
+            },
+            {
+              "x": 0.3633,
+              "y": 0.806
+            },
+            {
+              "x": 0.4556,
+              "y": 0.8358
+            },
+            {
+              "x": 0.5959,
+              "y": 0.8507
+            },
+            {
+              "x": 0.6091,
+              "y": 0.8806
+            },
+            {
+              "x": 0.6259,
+              "y": 0.8955
+            },
+            {
+              "x": 0.6403,
+              "y": 0.9104
+            },
+            {
+              "x": 0.7542,
+              "y": 0.9403
+            },
+            {
+              "x": 0.9269,
+              "y": 0.9552
+            },
+            {
+              "x": 0.9856,
+              "y": 0.9851
+            },
+            {
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "pr_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 1.0
+            },
+            {
+              "x": 0.209,
+              "y": 0.6087
+            },
+            {
+              "x": 0.3134,
+              "y": 0.4565
+            },
+            {
+              "x": 0.4179,
+              "y": 0.4058
+            },
+            {
+              "x": 0.4328,
+              "y": 0.3152
+            },
+            {
+              "x": 0.4776,
+              "y": 0.2783
+            },
+            {
+              "x": 0.4925,
+              "y": 0.2391
+            },
+            {
+              "x": 0.5522,
+              "y": 0.2298
+            },
+            {
+              "x": 0.5821,
+              "y": 0.212
+            },
+            {
+              "x": 0.6418,
+              "y": 0.2077
+            },
+            {
+              "x": 0.6567,
+              "y": 0.1905
+            },
+            {
+              "x": 0.6716,
+              "y": 0.1772
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1697
+            },
+            {
+              "x": 0.7463,
+              "y": 0.1667
+            },
+            {
+              "x": 0.7612,
+              "y": 0.1579
+            },
+            {
+              "x": 0.791,
+              "y": 0.1532
+            },
+            {
+              "x": 0.8209,
+              "y": 0.1491
+            },
+            {
+              "x": 0.8209,
+              "y": 0.1403
+            },
+            {
+              "x": 0.8209,
+              "y": 0.1325
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1279
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1212
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1155
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1102
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1073
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1029
+            },
+            {
+              "x": 0.8806,
+              "y": 0.1023
+            },
+            {
+              "x": 0.9254,
+              "y": 0.1033
+            },
+            {
+              "x": 0.9254,
+              "y": 0.0995
+            },
+            {
+              "x": 0.9254,
+              "y": 0.096
+            },
+            {
+              "x": 0.9254,
+              "y": 0.0927
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0909
+            },
+            {
+              "x": 0.9403,
+              "y": 0.088
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0853
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0827
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0803
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0792
+            },
+            {
+              "x": 0.9552,
+              "y": 0.077
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0761
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0741
+            },
+            {
+              "x": 1.0,
+              "y": 0.0744
+            }
+          ]
+        },
+        "calibration_curve": {
+          "points": [
+            {
+              "mean_predicted": 0.006,
+              "fraction_positive": 0.033
+            },
+            {
+              "mean_predicted": 0.0112,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0163,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0221,
+              "fraction_positive": 0.0556
+            },
+            {
+              "mean_predicted": 0.0304,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0413,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0577,
+              "fraction_positive": 0.0889
+            },
+            {
+              "mean_predicted": 0.0802,
+              "fraction_positive": 0.1
+            },
+            {
+              "mean_predicted": 0.1287,
+              "fraction_positive": 0.1
+            },
+            {
+              "mean_predicted": 0.3517,
+              "fraction_positive": 0.3222
+            }
+          ]
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.9267,
+        "precision": 0.5333,
+        "recall": 0.1194,
+        "f1_score": 0.1951,
+        "roc_auc": 0.7621,
+        "pr_auc": 0.3022,
+        "brier_score": 0.0614,
+        "confusion_matrix": {
+          "tn": 826,
+          "fp": 7,
+          "fn": 59,
+          "tp": 8,
+          "threshold": 0.5
+        },
+        "roc_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 0.0,
+              "y": 0.0448
+            },
+            {
+              "x": 0.0048,
+              "y": 0.0746
+            },
+            {
+              "x": 0.006,
+              "y": 0.1045
+            },
+            {
+              "x": 0.0096,
+              "y": 0.1194
+            },
+            {
+              "x": 0.0168,
+              "y": 0.1493
+            },
+            {
+              "x": 0.0216,
+              "y": 0.1642
+            },
+            {
+              "x": 0.0276,
+              "y": 0.194
+            },
+            {
+              "x": 0.0312,
+              "y": 0.209
+            },
+            {
+              "x": 0.0324,
+              "y": 0.2836
+            },
+            {
+              "x": 0.0384,
+              "y": 0.2985
+            },
+            {
+              "x": 0.0408,
+              "y": 0.3582
+            },
+            {
+              "x": 0.054,
+              "y": 0.3731
+            },
+            {
+              "x": 0.0564,
+              "y": 0.403
+            },
+            {
+              "x": 0.066,
+              "y": 0.4179
+            },
+            {
+              "x": 0.0816,
+              "y": 0.4478
+            },
+            {
+              "x": 0.0972,
+              "y": 0.4627
+            },
+            {
+              "x": 0.1381,
+              "y": 0.4925
+            },
+            {
+              "x": 0.1513,
+              "y": 0.5075
+            },
+            {
+              "x": 0.1573,
+              "y": 0.5373
+            },
+            {
+              "x": 0.1633,
+              "y": 0.5522
+            },
+            {
+              "x": 0.1717,
+              "y": 0.5672
+            },
+            {
+              "x": 0.1873,
+              "y": 0.597
+            },
+            {
+              "x": 0.2113,
+              "y": 0.6269
+            },
+            {
+              "x": 0.2137,
+              "y": 0.6567
+            },
+            {
+              "x": 0.3133,
+              "y": 0.6716
+            },
+            {
+              "x": 0.3193,
+              "y": 0.7015
+            },
+            {
+              "x": 0.4142,
+              "y": 0.7164
+            },
+            {
+              "x": 0.437,
+              "y": 0.7463
+            },
+            {
+              "x": 0.479,
+              "y": 0.7612
+            },
+            {
+              "x": 0.4994,
+              "y": 0.791
+            },
+            {
+              "x": 0.5138,
+              "y": 0.806
+            },
+            {
+              "x": 0.5198,
+              "y": 0.8358
+            },
+            {
+              "x": 0.6146,
+              "y": 0.8507
+            },
+            {
+              "x": 0.6447,
+              "y": 0.8806
+            },
+            {
+              "x": 0.7143,
+              "y": 0.8955
+            },
+            {
+              "x": 0.7251,
+              "y": 0.9403
+            },
+            {
+              "x": 0.7611,
+              "y": 0.9552
+            },
+            {
+              "x": 0.7635,
+              "y": 0.9851
+            },
+            {
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "pr_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 1.0
+            },
+            {
+              "x": 0.1343,
+              "y": 0.3913
+            },
+            {
+              "x": 0.2836,
+              "y": 0.413
+            },
+            {
+              "x": 0.3731,
+              "y": 0.3623
+            },
+            {
+              "x": 0.4328,
+              "y": 0.3152
+            },
+            {
+              "x": 0.4776,
+              "y": 0.2783
+            },
+            {
+              "x": 0.4776,
+              "y": 0.2319
+            },
+            {
+              "x": 0.5224,
+              "y": 0.2174
+            },
+            {
+              "x": 0.5821,
+              "y": 0.212
+            },
+            {
+              "x": 0.597,
+              "y": 0.1932
+            },
+            {
+              "x": 0.6567,
+              "y": 0.1913
+            },
+            {
+              "x": 0.6716,
+              "y": 0.1779
+            },
+            {
+              "x": 0.6716,
+              "y": 0.163
+            },
+            {
+              "x": 0.6716,
+              "y": 0.15
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1455
+            },
+            {
+              "x": 0.7164,
+              "y": 0.1387
+            },
+            {
+              "x": 0.7164,
+              "y": 0.1301
+            },
+            {
+              "x": 0.7164,
+              "y": 0.1224
+            },
+            {
+              "x": 0.7463,
+              "y": 0.1205
+            },
+            {
+              "x": 0.7463,
+              "y": 0.1142
+            },
+            {
+              "x": 0.7761,
+              "y": 0.1128
+            },
+            {
+              "x": 0.8209,
+              "y": 0.1136
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1124
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1075
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1031
+            },
+            {
+              "x": 0.8657,
+              "y": 0.1007
+            },
+            {
+              "x": 0.8806,
+              "y": 0.0983
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0963
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0929
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0942
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0925
+            },
+            {
+              "x": 0.9851,
+              "y": 0.0923
+            },
+            {
+              "x": 0.9851,
+              "y": 0.0894
+            },
+            {
+              "x": 0.9851,
+              "y": 0.0867
+            },
+            {
+              "x": 0.9851,
+              "y": 0.0842
+            },
+            {
+              "x": 1.0,
+              "y": 0.083
+            },
+            {
+              "x": 1.0,
+              "y": 0.0807
+            },
+            {
+              "x": 1.0,
+              "y": 0.0785
+            },
+            {
+              "x": 1.0,
+              "y": 0.0765
+            },
+            {
+              "x": 1.0,
+              "y": 0.0744
+            }
+          ]
+        },
+        "calibration_curve": {
+          "points": [
+            {
+              "mean_predicted": 0.0059,
+              "fraction_positive": 0.0
+            },
+            {
+              "mean_predicted": 0.0107,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0157,
+              "fraction_positive": 0.0667
+            },
+            {
+              "mean_predicted": 0.0222,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0295,
+              "fraction_positive": 0.0667
+            },
+            {
+              "mean_predicted": 0.0401,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0567,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0819,
+              "fraction_positive": 0.0778
+            },
+            {
+              "mean_predicted": 0.1352,
+              "fraction_positive": 0.1
+            },
+            {
+              "mean_predicted": 0.3358,
+              "fraction_positive": 0.3222
+            }
+          ]
+        }
+      },
+      "global_importance": [
+        {
+          "feature_name": "missed_payments_count",
+          "display_name": "Missed Payments (24m)",
+          "mean_abs_shap": 0.046393
+        },
+        {
+          "feature_name": "debt_to_income_ratio",
+          "display_name": "Debt-to-Income Ratio",
+          "mean_abs_shap": 0.02554
+        },
+        {
+          "feature_name": "credit_utilization",
+          "display_name": "Credit Utilization",
+          "mean_abs_shap": 0.023719
+        },
+        {
+          "feature_name": "interest_rate",
+          "display_name": "Interest Rate (%)",
+          "mean_abs_shap": 0.019866
+        },
+        {
+          "feature_name": "home_ownership",
+          "display_name": "Home Ownership",
+          "mean_abs_shap": 0.018841
+        },
+        {
+          "feature_name": "credit_history_years",
+          "display_name": "Credit History (yrs)",
+          "mean_abs_shap": 0.017902
+        },
+        {
+          "feature_name": "loan_purpose",
+          "display_name": "Loan Purpose",
+          "mean_abs_shap": 0.01335
+        },
+        {
+          "feature_name": "employment_duration_years",
+          "display_name": "Employment Duration (yrs)",
+          "mean_abs_shap": 0.010504
+        },
+        {
+          "feature_name": "previous_defaults_count",
+          "display_name": "Previous Defaults",
+          "mean_abs_shap": 0.009886
+        },
+        {
+          "feature_name": "existing_debt",
+          "display_name": "Existing Debt ($)",
+          "mean_abs_shap": 0.009203
+        },
+        {
+          "feature_name": "annual_income",
+          "display_name": "Annual Income ($)",
+          "mean_abs_shap": 0.0086
+        },
+        {
+          "feature_name": "loan_to_income_ratio",
+          "display_name": "Loan-to-Income Ratio",
+          "mean_abs_shap": 0.005528
+        },
+        {
+          "feature_name": "loan_tenure_months",
+          "display_name": "Loan Tenure (months)",
+          "mean_abs_shap": 0.002232
+        },
+        {
+          "feature_name": "loan_amount",
+          "display_name": "Requested Loan Amount ($)",
+          "mean_abs_shap": 0.001399
+        },
+        {
+          "feature_name": "payment_to_monthly_income",
+          "display_name": "Payment-to-Income Ratio",
+          "mean_abs_shap": 0.001156
+        },
+        {
+          "feature_name": "monthly_installment_estimate",
+          "display_name": "Monthly Installment ($)",
+          "mean_abs_shap": 0.000666
+        }
+      ],
+      "limitations_text": "Educational credit risk decision-support model trained on the CreditIQ Benchmark Credit Risk Dataset v1.0.0. Probabilities reflect statistical patterns in synthetic historical profiles and must never be used as an autonomous lending approval or rejection engine. Subject to population shift and unobserved macroeconomic factors.",
+      "trained_at": "2026-12-10T21:46:39.326407+00:00"
+    },
+    {
+      "key": "random_forest",
+      "model_name": "creditiq_random_forest",
+      "display_name": "Random Forest (Calibrated)",
+      "version": "1.0.0",
+      "algorithm": "Calibrated RandomForestClassifier",
+      "status": "challenger",
+      "is_active": false,
+      "artifact_rel_path": "models/creditiq_random_forest_v1.0.0.joblib",
+      "artifact_checksum_sha256": "e1e03862a2f7ae3e02ff84f0389ffe4d2887e1d9833f6c808cd90e18798e5a13",
+      "hyperparameters": {
+        "n_estimators": 180,
+        "min_samples_leaf": 4,
+        "max_depth": 6,
+        "calibration": "sigmoid"
+      },
+      "validation_composite_score": 0.66092,
+      "validation_metrics": {
+        "accuracy": 0.9267,
+        "precision": 0.5714,
+        "recall": 0.0597,
+        "f1_score": 0.1081,
+        "roc_auc": 0.7677,
+        "pr_auc": 0.2973,
+        "brier_score": 0.0606,
+        "confusion_matrix": {
+          "tn": 831,
+          "fp": 3,
+          "fn": 63,
+          "tp": 4,
+          "threshold": 0.5
+        },
+        "roc_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 0.0024,
+              "y": 0.0
+            },
+            {
+              "x": 0.0036,
+              "y": 0.0597
+            },
+            {
+              "x": 0.0084,
+              "y": 0.1045
+            },
+            {
+              "x": 0.0096,
+              "y": 0.1194
+            },
+            {
+              "x": 0.012,
+              "y": 0.1493
+            },
+            {
+              "x": 0.0168,
+              "y": 0.2239
+            },
+            {
+              "x": 0.0252,
+              "y": 0.2985
+            },
+            {
+              "x": 0.0312,
+              "y": 0.3433
+            },
+            {
+              "x": 0.048,
+              "y": 0.3582
+            },
+            {
+              "x": 0.0564,
+              "y": 0.3731
+            },
+            {
+              "x": 0.0588,
+              "y": 0.403
+            },
+            {
+              "x": 0.0815,
+              "y": 0.4179
+            },
+            {
+              "x": 0.1067,
+              "y": 0.4328
+            },
+            {
+              "x": 0.1259,
+              "y": 0.4627
+            },
+            {
+              "x": 0.1379,
+              "y": 0.4925
+            },
+            {
+              "x": 0.1511,
+              "y": 0.5075
+            },
+            {
+              "x": 0.1691,
+              "y": 0.5373
+            },
+            {
+              "x": 0.2122,
+              "y": 0.5522
+            },
+            {
+              "x": 0.217,
+              "y": 0.5672
+            },
+            {
+              "x": 0.2254,
+              "y": 0.597
+            },
+            {
+              "x": 0.2362,
+              "y": 0.6119
+            },
+            {
+              "x": 0.259,
+              "y": 0.6269
+            },
+            {
+              "x": 0.2686,
+              "y": 0.6567
+            },
+            {
+              "x": 0.2746,
+              "y": 0.6716
+            },
+            {
+              "x": 0.2962,
+              "y": 0.6866
+            },
+            {
+              "x": 0.301,
+              "y": 0.7164
+            },
+            {
+              "x": 0.3297,
+              "y": 0.7313
+            },
+            {
+              "x": 0.3393,
+              "y": 0.7612
+            },
+            {
+              "x": 0.3489,
+              "y": 0.791
+            },
+            {
+              "x": 0.3969,
+              "y": 0.806
+            },
+            {
+              "x": 0.3993,
+              "y": 0.8209
+            },
+            {
+              "x": 0.4053,
+              "y": 0.8507
+            },
+            {
+              "x": 0.6067,
+              "y": 0.8657
+            },
+            {
+              "x": 0.6103,
+              "y": 0.8806
+            },
+            {
+              "x": 0.705,
+              "y": 0.9104
+            },
+            {
+              "x": 0.7134,
+              "y": 0.9254
+            },
+            {
+              "x": 0.9257,
+              "y": 0.9403
+            },
+            {
+              "x": 0.994,
+              "y": 0.9851
+            },
+            {
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "pr_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 1.0
+            },
+            {
+              "x": 0.1493,
+              "y": 0.4348
+            },
+            {
+              "x": 0.3284,
+              "y": 0.4783
+            },
+            {
+              "x": 0.3731,
+              "y": 0.3623
+            },
+            {
+              "x": 0.4179,
+              "y": 0.3043
+            },
+            {
+              "x": 0.4328,
+              "y": 0.2522
+            },
+            {
+              "x": 0.4776,
+              "y": 0.2319
+            },
+            {
+              "x": 0.5224,
+              "y": 0.2174
+            },
+            {
+              "x": 0.5373,
+              "y": 0.1957
+            },
+            {
+              "x": 0.5522,
+              "y": 0.1787
+            },
+            {
+              "x": 0.597,
+              "y": 0.1732
+            },
+            {
+              "x": 0.6269,
+              "y": 0.1654
+            },
+            {
+              "x": 0.6866,
+              "y": 0.1661
+            },
+            {
+              "x": 0.7164,
+              "y": 0.16
+            },
+            {
+              "x": 0.7313,
+              "y": 0.1517
+            },
+            {
+              "x": 0.791,
+              "y": 0.1532
+            },
+            {
+              "x": 0.806,
+              "y": 0.1463
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1429
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1373
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1301
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1234
+            },
+            {
+              "x": 0.8657,
+              "y": 0.1196
+            },
+            {
+              "x": 0.8657,
+              "y": 0.1142
+            },
+            {
+              "x": 0.8657,
+              "y": 0.1092
+            },
+            {
+              "x": 0.8657,
+              "y": 0.1047
+            },
+            {
+              "x": 0.8955,
+              "y": 0.104
+            },
+            {
+              "x": 0.8955,
+              "y": 0.1
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0963
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0929
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0942
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0909
+            },
+            {
+              "x": 0.9403,
+              "y": 0.088
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0853
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0827
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0803
+            },
+            {
+              "x": 0.9403,
+              "y": 0.078
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0758
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0749
+            },
+            {
+              "x": 0.9552,
+              "y": 0.073
+            },
+            {
+              "x": 1.0,
+              "y": 0.0744
+            }
+          ]
+        },
+        "calibration_curve": {
+          "points": [
+            {
+              "mean_predicted": 0.0111,
+              "fraction_positive": 0.044
+            },
+            {
+              "mean_predicted": 0.0161,
+              "fraction_positive": 0.0
+            },
+            {
+              "mean_predicted": 0.0209,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0271,
+              "fraction_positive": 0.0222
+            },
+            {
+              "mean_predicted": 0.0337,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0422,
+              "fraction_positive": 0.0444
+            },
+            {
+              "mean_predicted": 0.0563,
+              "fraction_positive": 0.1
+            },
+            {
+              "mean_predicted": 0.0842,
+              "fraction_positive": 0.0889
+            },
+            {
+              "mean_predicted": 0.1353,
+              "fraction_positive": 0.0889
+            },
+            {
+              "mean_predicted": 0.3132,
+              "fraction_positive": 0.3111
+            }
+          ]
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.9244,
+        "precision": 0.4286,
+        "recall": 0.0448,
+        "f1_score": 0.0811,
+        "roc_auc": 0.7378,
+        "pr_auc": 0.2523,
+        "brier_score": 0.0627,
+        "confusion_matrix": {
+          "tn": 829,
+          "fp": 4,
+          "fn": 64,
+          "tp": 3,
+          "threshold": 0.5
+        },
+        "roc_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 0.0024,
+              "y": 0.0149
+            },
+            {
+              "x": 0.0048,
+              "y": 0.0597
+            },
+            {
+              "x": 0.012,
+              "y": 0.0896
+            },
+            {
+              "x": 0.0132,
+              "y": 0.1493
+            },
+            {
+              "x": 0.0216,
+              "y": 0.1642
+            },
+            {
+              "x": 0.0252,
+              "y": 0.209
+            },
+            {
+              "x": 0.0372,
+              "y": 0.2388
+            },
+            {
+              "x": 0.042,
+              "y": 0.2687
+            },
+            {
+              "x": 0.0492,
+              "y": 0.2836
+            },
+            {
+              "x": 0.0528,
+              "y": 0.3134
+            },
+            {
+              "x": 0.0624,
+              "y": 0.3284
+            },
+            {
+              "x": 0.066,
+              "y": 0.3582
+            },
+            {
+              "x": 0.078,
+              "y": 0.3731
+            },
+            {
+              "x": 0.0864,
+              "y": 0.403
+            },
+            {
+              "x": 0.1056,
+              "y": 0.4179
+            },
+            {
+              "x": 0.108,
+              "y": 0.4627
+            },
+            {
+              "x": 0.1212,
+              "y": 0.4776
+            },
+            {
+              "x": 0.1224,
+              "y": 0.5224
+            },
+            {
+              "x": 0.1417,
+              "y": 0.5373
+            },
+            {
+              "x": 0.1669,
+              "y": 0.5672
+            },
+            {
+              "x": 0.1873,
+              "y": 0.5821
+            },
+            {
+              "x": 0.2161,
+              "y": 0.6119
+            },
+            {
+              "x": 0.2725,
+              "y": 0.6269
+            },
+            {
+              "x": 0.2833,
+              "y": 0.6567
+            },
+            {
+              "x": 0.3097,
+              "y": 0.6716
+            },
+            {
+              "x": 0.3673,
+              "y": 0.7015
+            },
+            {
+              "x": 0.461,
+              "y": 0.7164
+            },
+            {
+              "x": 0.4958,
+              "y": 0.7463
+            },
+            {
+              "x": 0.551,
+              "y": 0.7612
+            },
+            {
+              "x": 0.5582,
+              "y": 0.791
+            },
+            {
+              "x": 0.581,
+              "y": 0.806
+            },
+            {
+              "x": 0.6194,
+              "y": 0.8358
+            },
+            {
+              "x": 0.6303,
+              "y": 0.8507
+            },
+            {
+              "x": 0.6675,
+              "y": 0.8955
+            },
+            {
+              "x": 0.7527,
+              "y": 0.9104
+            },
+            {
+              "x": 0.7623,
+              "y": 0.9403
+            },
+            {
+              "x": 0.8043,
+              "y": 0.9552
+            },
+            {
+              "x": 0.904,
+              "y": 0.9851
+            },
+            {
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "pr_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 1.0
+            },
+            {
+              "x": 0.1493,
+              "y": 0.4348
+            },
+            {
+              "x": 0.2388,
+              "y": 0.3478
+            },
+            {
+              "x": 0.3284,
+              "y": 0.3188
+            },
+            {
+              "x": 0.3881,
+              "y": 0.2826
+            },
+            {
+              "x": 0.4179,
+              "y": 0.2435
+            },
+            {
+              "x": 0.5224,
+              "y": 0.2536
+            },
+            {
+              "x": 0.5522,
+              "y": 0.2298
+            },
+            {
+              "x": 0.5821,
+              "y": 0.212
+            },
+            {
+              "x": 0.597,
+              "y": 0.1932
+            },
+            {
+              "x": 0.6119,
+              "y": 0.1783
+            },
+            {
+              "x": 0.6269,
+              "y": 0.166
+            },
+            {
+              "x": 0.6418,
+              "y": 0.1558
+            },
+            {
+              "x": 0.6716,
+              "y": 0.15
+            },
+            {
+              "x": 0.6866,
+              "y": 0.1424
+            },
+            {
+              "x": 0.6866,
+              "y": 0.1329
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1274
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1199
+            },
+            {
+              "x": 0.7164,
+              "y": 0.1157
+            },
+            {
+              "x": 0.7313,
+              "y": 0.1119
+            },
+            {
+              "x": 0.7313,
+              "y": 0.1063
+            },
+            {
+              "x": 0.7463,
+              "y": 0.1033
+            },
+            {
+              "x": 0.7612,
+              "y": 0.1006
+            },
+            {
+              "x": 0.806,
+              "y": 0.1019
+            },
+            {
+              "x": 0.8209,
+              "y": 0.0995
+            },
+            {
+              "x": 0.8358,
+              "y": 0.0972
+            },
+            {
+              "x": 0.8806,
+              "y": 0.0983
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0963
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0929
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0897
+            },
+            {
+              "x": 0.9254,
+              "y": 0.0896
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0895
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0881
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0854
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0829
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0805
+            },
+            {
+              "x": 0.9851,
+              "y": 0.0795
+            },
+            {
+              "x": 1.0,
+              "y": 0.0785
+            },
+            {
+              "x": 1.0,
+              "y": 0.0765
+            },
+            {
+              "x": 1.0,
+              "y": 0.0744
+            }
+          ]
+        },
+        "calibration_curve": {
+          "points": [
+            {
+              "mean_predicted": 0.0109,
+              "fraction_positive": 0.0222
+            },
+            {
+              "mean_predicted": 0.0158,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0208,
+              "fraction_positive": 0.0444
+            },
+            {
+              "mean_predicted": 0.0264,
+              "fraction_positive": 0.0556
+            },
+            {
+              "mean_predicted": 0.033,
+              "fraction_positive": 0.0667
+            },
+            {
+              "mean_predicted": 0.0424,
+              "fraction_positive": 0.0222
+            },
+            {
+              "mean_predicted": 0.0571,
+              "fraction_positive": 0.0444
+            },
+            {
+              "mean_predicted": 0.0836,
+              "fraction_positive": 0.0556
+            },
+            {
+              "mean_predicted": 0.1287,
+              "fraction_positive": 0.1444
+            },
+            {
+              "mean_predicted": 0.2976,
+              "fraction_positive": 0.2778
+            }
+          ]
+        }
+      },
+      "global_importance": [
+        {
+          "feature_name": "interest_rate",
+          "display_name": "Interest Rate (%)",
+          "mean_abs_shap": 0.048955
+        },
+        {
+          "feature_name": "missed_payments_count",
+          "display_name": "Missed Payments (24m)",
+          "mean_abs_shap": 0.027004
+        },
+        {
+          "feature_name": "credit_utilization",
+          "display_name": "Credit Utilization",
+          "mean_abs_shap": 0.013286
+        },
+        {
+          "feature_name": "debt_to_income_ratio",
+          "display_name": "Debt-to-Income Ratio",
+          "mean_abs_shap": 0.009378
+        },
+        {
+          "feature_name": "credit_history_years",
+          "display_name": "Credit History (yrs)",
+          "mean_abs_shap": 0.007548
+        },
+        {
+          "feature_name": "payment_to_monthly_income",
+          "display_name": "Payment-to-Income Ratio",
+          "mean_abs_shap": 0.006346
+        },
+        {
+          "feature_name": "monthly_installment_estimate",
+          "display_name": "Monthly Installment ($)",
+          "mean_abs_shap": 0.006233
+        },
+        {
+          "feature_name": "employment_duration_years",
+          "display_name": "Employment Duration (yrs)",
+          "mean_abs_shap": 0.006063
+        },
+        {
+          "feature_name": "home_ownership",
+          "display_name": "Home Ownership",
+          "mean_abs_shap": 0.005568
+        },
+        {
+          "feature_name": "existing_debt",
+          "display_name": "Existing Debt ($)",
+          "mean_abs_shap": 0.00534
+        },
+        {
+          "feature_name": "previous_defaults_count",
+          "display_name": "Previous Defaults",
+          "mean_abs_shap": 0.005087
+        },
+        {
+          "feature_name": "loan_to_income_ratio",
+          "display_name": "Loan-to-Income Ratio",
+          "mean_abs_shap": 0.004828
+        },
+        {
+          "feature_name": "annual_income",
+          "display_name": "Annual Income ($)",
+          "mean_abs_shap": 0.004266
+        },
+        {
+          "feature_name": "loan_amount",
+          "display_name": "Requested Loan Amount ($)",
+          "mean_abs_shap": 0.003016
+        },
+        {
+          "feature_name": "loan_purpose",
+          "display_name": "Loan Purpose",
+          "mean_abs_shap": 0.002225
+        },
+        {
+          "feature_name": "loan_tenure_months",
+          "display_name": "Loan Tenure (months)",
+          "mean_abs_shap": 0.001501
+        }
+      ],
+      "limitations_text": "Educational credit risk decision-support model trained on the CreditIQ Benchmark Credit Risk Dataset v1.0.0. Probabilities reflect statistical patterns in synthetic historical profiles and must never be used as an autonomous lending approval or rejection engine. Subject to population shift and unobserved macroeconomic factors.",
+      "trained_at": "2026-12-10T21:46:39.326407+00:00"
+    },
+    {
+      "key": "xgboost",
+      "model_name": "creditiq_xgboost",
+      "display_name": "XGBoost (Calibrated)",
+      "version": "1.0.0",
+      "algorithm": "Calibrated XGBClassifier",
+      "status": "challenger",
+      "is_active": false,
+      "artifact_rel_path": "models/creditiq_xgboost_v1.0.0.joblib",
+      "artifact_checksum_sha256": "6207f726f147338cd0e80f3f5c594707fbe2a01a2c180b9d1b730abbff85c274",
+      "hyperparameters": {
+        "subsample": 0.8,
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.04,
+        "colsample_bytree": 0.8,
+        "calibration": "sigmoid"
+      },
+      "validation_composite_score": 0.66341,
+      "validation_metrics": {
+        "accuracy": 0.9267,
+        "precision": 0.5714,
+        "recall": 0.0597,
+        "f1_score": 0.1081,
+        "roc_auc": 0.7792,
+        "pr_auc": 0.2863,
+        "brier_score": 0.0604,
+        "confusion_matrix": {
+          "tn": 831,
+          "fp": 3,
+          "fn": 63,
+          "tp": 4,
+          "threshold": 0.5
+        },
+        "roc_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 0.0036,
+              "y": 0.0
+            },
+            {
+              "x": 0.0096,
+              "y": 0.0746
+            },
+            {
+              "x": 0.0132,
+              "y": 0.0896
+            },
+            {
+              "x": 0.0192,
+              "y": 0.209
+            },
+            {
+              "x": 0.024,
+              "y": 0.2537
+            },
+            {
+              "x": 0.0288,
+              "y": 0.2687
+            },
+            {
+              "x": 0.0324,
+              "y": 0.2985
+            },
+            {
+              "x": 0.036,
+              "y": 0.3284
+            },
+            {
+              "x": 0.0456,
+              "y": 0.3582
+            },
+            {
+              "x": 0.0492,
+              "y": 0.3731
+            },
+            {
+              "x": 0.0516,
+              "y": 0.403
+            },
+            {
+              "x": 0.0731,
+              "y": 0.4179
+            },
+            {
+              "x": 0.0767,
+              "y": 0.4328
+            },
+            {
+              "x": 0.0887,
+              "y": 0.4627
+            },
+            {
+              "x": 0.1127,
+              "y": 0.4776
+            },
+            {
+              "x": 0.1199,
+              "y": 0.4925
+            },
+            {
+              "x": 0.1223,
+              "y": 0.5224
+            },
+            {
+              "x": 0.1547,
+              "y": 0.5373
+            },
+            {
+              "x": 0.1715,
+              "y": 0.5522
+            },
+            {
+              "x": 0.1775,
+              "y": 0.5821
+            },
+            {
+              "x": 0.1918,
+              "y": 0.597
+            },
+            {
+              "x": 0.193,
+              "y": 0.6119
+            },
+            {
+              "x": 0.241,
+              "y": 0.6418
+            },
+            {
+              "x": 0.2506,
+              "y": 0.6567
+            },
+            {
+              "x": 0.2602,
+              "y": 0.6866
+            },
+            {
+              "x": 0.283,
+              "y": 0.7313
+            },
+            {
+              "x": 0.3417,
+              "y": 0.7463
+            },
+            {
+              "x": 0.3453,
+              "y": 0.7612
+            },
+            {
+              "x": 0.3609,
+              "y": 0.806
+            },
+            {
+              "x": 0.4496,
+              "y": 0.8209
+            },
+            {
+              "x": 0.4928,
+              "y": 0.8358
+            },
+            {
+              "x": 0.5312,
+              "y": 0.8657
+            },
+            {
+              "x": 0.5899,
+              "y": 0.8806
+            },
+            {
+              "x": 0.6019,
+              "y": 0.8955
+            },
+            {
+              "x": 0.6715,
+              "y": 0.9254
+            },
+            {
+              "x": 0.8189,
+              "y": 0.9403
+            },
+            {
+              "x": 0.9724,
+              "y": 0.9552
+            },
+            {
+              "x": 0.9928,
+              "y": 0.9851
+            },
+            {
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "pr_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 1.0
+            },
+            {
+              "x": 0.1791,
+              "y": 0.5217
+            },
+            {
+              "x": 0.2985,
+              "y": 0.4348
+            },
+            {
+              "x": 0.3881,
+              "y": 0.3768
+            },
+            {
+              "x": 0.4328,
+              "y": 0.3152
+            },
+            {
+              "x": 0.4776,
+              "y": 0.2783
+            },
+            {
+              "x": 0.5224,
+              "y": 0.2536
+            },
+            {
+              "x": 0.5373,
+              "y": 0.2236
+            },
+            {
+              "x": 0.5672,
+              "y": 0.2065
+            },
+            {
+              "x": 0.6269,
+              "y": 0.2029
+            },
+            {
+              "x": 0.6269,
+              "y": 0.1818
+            },
+            {
+              "x": 0.6716,
+              "y": 0.1772
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1697
+            },
+            {
+              "x": 0.7313,
+              "y": 0.1633
+            },
+            {
+              "x": 0.7463,
+              "y": 0.1548
+            },
+            {
+              "x": 0.791,
+              "y": 0.1532
+            },
+            {
+              "x": 0.806,
+              "y": 0.1463
+            },
+            {
+              "x": 0.8209,
+              "y": 0.1403
+            },
+            {
+              "x": 0.8209,
+              "y": 0.1325
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1279
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1212
+            },
+            {
+              "x": 0.8507,
+              "y": 0.1175
+            },
+            {
+              "x": 0.8657,
+              "y": 0.1142
+            },
+            {
+              "x": 0.8806,
+              "y": 0.1111
+            },
+            {
+              "x": 0.8955,
+              "y": 0.1083
+            },
+            {
+              "x": 0.9104,
+              "y": 0.1057
+            },
+            {
+              "x": 0.9104,
+              "y": 0.1017
+            },
+            {
+              "x": 0.9254,
+              "y": 0.0995
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0975
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0942
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0909
+            },
+            {
+              "x": 0.9403,
+              "y": 0.088
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0853
+            },
+            {
+              "x": 0.9552,
+              "y": 0.084
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0815
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0792
+            },
+            {
+              "x": 0.9552,
+              "y": 0.077
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0749
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0741
+            },
+            {
+              "x": 1.0,
+              "y": 0.0744
+            }
+          ]
+        },
+        "calibration_curve": {
+          "points": [
+            {
+              "mean_predicted": 0.0122,
+              "fraction_positive": 0.033
+            },
+            {
+              "mean_predicted": 0.017,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0212,
+              "fraction_positive": 0.0111
+            },
+            {
+              "mean_predicted": 0.0275,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0349,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0452,
+              "fraction_positive": 0.0222
+            },
+            {
+              "mean_predicted": 0.0589,
+              "fraction_positive": 0.0778
+            },
+            {
+              "mean_predicted": 0.083,
+              "fraction_positive": 0.1111
+            },
+            {
+              "mean_predicted": 0.1324,
+              "fraction_positive": 0.0889
+            },
+            {
+              "mean_predicted": 0.3058,
+              "fraction_positive": 0.3222
+            }
+          ]
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.9244,
+        "precision": 0.4286,
+        "recall": 0.0448,
+        "f1_score": 0.0811,
+        "roc_auc": 0.7509,
+        "pr_auc": 0.2423,
+        "brier_score": 0.0631,
+        "confusion_matrix": {
+          "tn": 829,
+          "fp": 4,
+          "fn": 64,
+          "tp": 3,
+          "threshold": 0.5
+        },
+        "roc_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 0.0024,
+              "y": 0.0149
+            },
+            {
+              "x": 0.0036,
+              "y": 0.0448
+            },
+            {
+              "x": 0.0096,
+              "y": 0.0597
+            },
+            {
+              "x": 0.0108,
+              "y": 0.0896
+            },
+            {
+              "x": 0.0204,
+              "y": 0.1194
+            },
+            {
+              "x": 0.0228,
+              "y": 0.1642
+            },
+            {
+              "x": 0.0264,
+              "y": 0.1791
+            },
+            {
+              "x": 0.0324,
+              "y": 0.2239
+            },
+            {
+              "x": 0.0396,
+              "y": 0.2388
+            },
+            {
+              "x": 0.0456,
+              "y": 0.2687
+            },
+            {
+              "x": 0.048,
+              "y": 0.2836
+            },
+            {
+              "x": 0.0564,
+              "y": 0.3284
+            },
+            {
+              "x": 0.066,
+              "y": 0.3433
+            },
+            {
+              "x": 0.0672,
+              "y": 0.3731
+            },
+            {
+              "x": 0.078,
+              "y": 0.3881
+            },
+            {
+              "x": 0.0888,
+              "y": 0.4179
+            },
+            {
+              "x": 0.1044,
+              "y": 0.4478
+            },
+            {
+              "x": 0.1176,
+              "y": 0.4925
+            },
+            {
+              "x": 0.1224,
+              "y": 0.5075
+            },
+            {
+              "x": 0.1537,
+              "y": 0.5522
+            },
+            {
+              "x": 0.1789,
+              "y": 0.5821
+            },
+            {
+              "x": 0.2269,
+              "y": 0.597
+            },
+            {
+              "x": 0.2413,
+              "y": 0.6269
+            },
+            {
+              "x": 0.2833,
+              "y": 0.6418
+            },
+            {
+              "x": 0.3133,
+              "y": 0.6716
+            },
+            {
+              "x": 0.3337,
+              "y": 0.6866
+            },
+            {
+              "x": 0.4346,
+              "y": 0.7164
+            },
+            {
+              "x": 0.4454,
+              "y": 0.7313
+            },
+            {
+              "x": 0.4634,
+              "y": 0.7612
+            },
+            {
+              "x": 0.479,
+              "y": 0.7761
+            },
+            {
+              "x": 0.5174,
+              "y": 0.806
+            },
+            {
+              "x": 0.5702,
+              "y": 0.8358
+            },
+            {
+              "x": 0.5822,
+              "y": 0.8657
+            },
+            {
+              "x": 0.5858,
+              "y": 0.8806
+            },
+            {
+              "x": 0.6879,
+              "y": 0.9104
+            },
+            {
+              "x": 0.7215,
+              "y": 0.9254
+            },
+            {
+              "x": 0.7719,
+              "y": 0.9552
+            },
+            {
+              "x": 0.8379,
+              "y": 0.9701
+            },
+            {
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "pr_curve": {
+          "points": [
+            {
+              "x": 0.0,
+              "y": 1.0
+            },
+            {
+              "x": 0.1194,
+              "y": 0.3478
+            },
+            {
+              "x": 0.2239,
+              "y": 0.3261
+            },
+            {
+              "x": 0.3284,
+              "y": 0.3188
+            },
+            {
+              "x": 0.403,
+              "y": 0.2935
+            },
+            {
+              "x": 0.4478,
+              "y": 0.2609
+            },
+            {
+              "x": 0.5373,
+              "y": 0.2609
+            },
+            {
+              "x": 0.5373,
+              "y": 0.2236
+            },
+            {
+              "x": 0.5672,
+              "y": 0.2065
+            },
+            {
+              "x": 0.5821,
+              "y": 0.1884
+            },
+            {
+              "x": 0.6119,
+              "y": 0.1783
+            },
+            {
+              "x": 0.6269,
+              "y": 0.166
+            },
+            {
+              "x": 0.6418,
+              "y": 0.1558
+            },
+            {
+              "x": 0.6567,
+              "y": 0.1467
+            },
+            {
+              "x": 0.6866,
+              "y": 0.1424
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1358
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1274
+            },
+            {
+              "x": 0.7015,
+              "y": 0.1199
+            },
+            {
+              "x": 0.7164,
+              "y": 0.1157
+            },
+            {
+              "x": 0.7612,
+              "y": 0.1164
+            },
+            {
+              "x": 0.791,
+              "y": 0.115
+            },
+            {
+              "x": 0.791,
+              "y": 0.1095
+            },
+            {
+              "x": 0.806,
+              "y": 0.1065
+            },
+            {
+              "x": 0.8358,
+              "y": 0.1057
+            },
+            {
+              "x": 0.8955,
+              "y": 0.1085
+            },
+            {
+              "x": 0.8955,
+              "y": 0.1042
+            },
+            {
+              "x": 0.8955,
+              "y": 0.1
+            },
+            {
+              "x": 0.8955,
+              "y": 0.0963
+            },
+            {
+              "x": 0.9254,
+              "y": 0.096
+            },
+            {
+              "x": 0.9403,
+              "y": 0.0942
+            },
+            {
+              "x": 0.9403,
+              "y": 0.091
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0895
+            },
+            {
+              "x": 0.9552,
+              "y": 0.0867
+            },
+            {
+              "x": 0.9701,
+              "y": 0.0854
+            },
+            {
+              "x": 0.9851,
+              "y": 0.0842
+            },
+            {
+              "x": 1.0,
+              "y": 0.083
+            },
+            {
+              "x": 1.0,
+              "y": 0.0807
+            },
+            {
+              "x": 1.0,
+              "y": 0.0785
+            },
+            {
+              "x": 1.0,
+              "y": 0.0765
+            },
+            {
+              "x": 1.0,
+              "y": 0.0744
+            }
+          ]
+        },
+        "calibration_curve": {
+          "points": [
+            {
+              "mean_predicted": 0.012,
+              "fraction_positive": 0.0
+            },
+            {
+              "mean_predicted": 0.017,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0209,
+              "fraction_positive": 0.0444
+            },
+            {
+              "mean_predicted": 0.0257,
+              "fraction_positive": 0.0333
+            },
+            {
+              "mean_predicted": 0.0326,
+              "fraction_positive": 0.0556
+            },
+            {
+              "mean_predicted": 0.0432,
+              "fraction_positive": 0.0556
+            },
+            {
+              "mean_predicted": 0.0584,
+              "fraction_positive": 0.0556
+            },
+            {
+              "mean_predicted": 0.0813,
+              "fraction_positive": 0.0444
+            },
+            {
+              "mean_predicted": 0.127,
+              "fraction_positive": 0.1333
+            },
+            {
+              "mean_predicted": 0.2949,
+              "fraction_positive": 0.2889
+            }
+          ]
+        }
+      },
+      "global_importance": [
+        {
+          "feature_name": "interest_rate",
+          "display_name": "Interest Rate (%)",
+          "mean_abs_shap": 0.052594
+        },
+        {
+          "feature_name": "missed_payments_count",
+          "display_name": "Missed Payments (24m)",
+          "mean_abs_shap": 0.021785
+        },
+        {
+          "feature_name": "credit_history_years",
+          "display_name": "Credit History (yrs)",
+          "mean_abs_shap": 0.015405
+        },
+        {
+          "feature_name": "debt_to_income_ratio",
+          "display_name": "Debt-to-Income Ratio",
+          "mean_abs_shap": 0.012986
+        },
+        {
+          "feature_name": "home_ownership",
+          "display_name": "Home Ownership",
+          "mean_abs_shap": 0.009702
+        },
+        {
+          "feature_name": "employment_duration_years",
+          "display_name": "Employment Duration (yrs)",
+          "mean_abs_shap": 0.009236
+        },
+        {
+          "feature_name": "credit_utilization",
+          "display_name": "Credit Utilization",
+          "mean_abs_shap": 0.008831
+        },
+        {
+          "feature_name": "payment_to_monthly_income",
+          "display_name": "Payment-to-Income Ratio",
+          "mean_abs_shap": 0.008361
+        },
+        {
+          "feature_name": "existing_debt",
+          "display_name": "Existing Debt ($)",
+          "mean_abs_shap": 0.007779
+        },
+        {
+          "feature_name": "loan_to_income_ratio",
+          "display_name": "Loan-to-Income Ratio",
+          "mean_abs_shap": 0.005226
+        },
+        {
+          "feature_name": "annual_income",
+          "display_name": "Annual Income ($)",
+          "mean_abs_shap": 0.00449
+        },
+        {
+          "feature_name": "previous_defaults_count",
+          "display_name": "Previous Defaults",
+          "mean_abs_shap": 0.003723
+        },
+        {
+          "feature_name": "monthly_installment_estimate",
+          "display_name": "Monthly Installment ($)",
+          "mean_abs_shap": 0.003541
+        },
+        {
+          "feature_name": "loan_purpose",
+          "display_name": "Loan Purpose",
+          "mean_abs_shap": 0.003078
+        },
+        {
+          "feature_name": "loan_tenure_months",
+          "display_name": "Loan Tenure (months)",
+          "mean_abs_shap": 0.001895
+        },
+        {
+          "feature_name": "loan_amount",
+          "display_name": "Requested Loan Amount ($)",
+          "mean_abs_shap": 0.001821
+        }
+      ],
+      "limitations_text": "Educational credit risk decision-support model trained on the CreditIQ Benchmark Credit Risk Dataset v1.0.0. Probabilities reflect statistical patterns in synthetic historical profiles and must never be used as an autonomous lending approval or rejection engine. Subject to population shift and unobserved macroeconomic factors.",
+      "trained_at": "2026-12-10T21:46:39.326407+00:00"
+    }
+  ]
+}

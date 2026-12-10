@@ -1,0 +1,67 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "API Request Rate (req/sec)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(creditiq_http_requests_total[1m])) by (path)",
+          "legendFormat": "{{path}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Prediction Latency p95 (seconds)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(creditiq_prediction_latency_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95 Inference + SHAP"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Active Model Availability",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "creditiq_active_model_available", "legendFormat": "Model Ready" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Latest Overall Feature PSI",
+      "type": "gauge",
+      "gridPos": { "h": 6, "w": 9, "x": 6, "y": 8 },
+      "targets": [
+        { "expr": "creditiq_latest_overall_psi", "legendFormat": "Overall PSI" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Predictions by Risk Category",
+      "type": "bargauge",
+      "gridPos": { "h": 6, "w": 9, "x": 15, "y": 8 },
+      "targets": [
+        { "expr": "sum(creditiq_predictions_total) by (risk_category)", "legendFormat": "{{risk_category}}" }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["creditiq", "mlops", "fintech"],
+  "title": "CreditIQ — Inference & Drift Observability",
+  "uid": "creditiq-overview-v1",
+  "version": 1
+}
